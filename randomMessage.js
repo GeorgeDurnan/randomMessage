@@ -1,4 +1,3 @@
-console.log("Hello World")
 const arsenalPlayers = [
   "David Raya",
   "Kepa Arrizabalaga",
@@ -104,34 +103,38 @@ function bookings(redCards, yellowCards){
     playerCopy = [...arsenalPlayers]
     output = ""
     for( let i = 0; i <= redCards; i++){
-        randomNum = Math.random()* playerCopy.length()
+        randomNum = Math.floor(Math.random()* playerCopy.length)
         randomPlayer = playerCopy[randomNum]
-        randomOffense = Math.random()* redCardReasons.length()
-        output += `${randomPlayer} got a red card for ${randomOffense}`
+        randomOffense = redCardReasons[Math.floor(Math.random()* redCardReasons.length)]
+        output += `${randomPlayer} got a red card for ${randomOffense}\n`
         playerCopy.splice(randomNum, 1)
     }
         for( let i = 0; i <= yellowCards; i++){
-        randomNum = Math.random()* playerCopy.length()
+        randomNum = Math.floor(Math.random()* playerCopy.length)
         randomPlayer = playerCopy[randomNum]
-        randomOffense = Math.random()* yellowCardReasons.length()
-        output += `${randomPlayer} got a yellow card for ${randomOffense}`
+        randomOffense = yellowCardReasons[Math.floor(Math.random()* yellowCardReasons.length)]
+        output += `${randomPlayer} got a yellow card for ${randomOffense}\n`
         playerCopy.splice(randomNum, 1)
     }
     return output
 
 
 }
-while(true){
-
-
-let input = prompt("Would you like to play again")
-console.log("Time marches on")
-let redCards = Math.random() * 4
-let yellowCards = Math.random() * 4
-scoreArsenal = Math.random() * 10
-scoreOpponent = Math.random() * 10
-opponent = Math.random() * allPossibleOpponents.length()
-print(`Arsenal ${scoreArsenal} ${scoreOpponent} ${opponent}
-    ${bookings(redCards, yellowCards)}`)
+function winner(score1, score2){
+    if(score1 > score2){
+        return("Arsenal Wins")
+    } else if(score1 === score2){
+        return("It is a Draw")
+    } else{
+        return("Arsenal Loses")
+    }
 }
+
+
+let redCards = Math.floor(Math.random() * 2)
+let yellowCards = Math.floor(Math.random() * 2)
+scoreArsenal = Math.floor(Math.random() * 5)
+scoreOpponent = Math.floor(Math.random() * 5)
+opponent = allPossibleOpponents[Math.floor(Math.random() * allPossibleOpponents.length)]
+console.log(`Arsenal ${scoreArsenal} ${scoreOpponent} ${opponent}\n${winner(scoreArsenal, scoreOpponent)}\n${bookings(redCards, yellowCards)}`)
 
